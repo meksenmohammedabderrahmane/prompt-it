@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/banner.png" alt="prompt-it: Lean SKILL.md for sharp, paste-ready prompts" width="100%" />
+</p>
+
 # prompt-it
 
 A lean, battle-tested `SKILL.md` agent skill that turns rough ideas into paste-ready prompts for coding agents, LLMs, image/video/voice/3D AI, research, writing, and automation tools.

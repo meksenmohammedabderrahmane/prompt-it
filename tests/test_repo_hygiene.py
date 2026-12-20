@@ -25,7 +25,10 @@ def repo_files() -> list[Path]:
 class RepoHygieneTests(unittest.TestCase):
     def test_no_em_or_en_dashes(self) -> None:
         offenders: list[str] = []
+        text_exts = {".md", ".py", ".json", ".yml", ".yaml", ".txt", ".sh", ".ps1", ""}
         for path in repo_files():
+            if path.suffix.lower() not in text_exts:
+                continue
             text = path.read_text(encoding="utf-8")
             if "\u2014" in text or "\u2013" in text:
                 offenders.append(str(path.relative_to(ROOT)))
