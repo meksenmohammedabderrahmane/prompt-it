@@ -33,12 +33,28 @@ Pick the matching playbook before drafting or rewriting a prompt:
 
 | Task | Load Reference | Key Move |
 | --- | --- | --- |
-| Coding agent task, repo onboarding, `CLAUDE.md`, MCP/CLI setup, parallel runs | [references/agentic-coding.md](references/agentic-coding.md) | Q&A first, plan before edits, attach verification loop |
+| Coding agent task, repo onboarding, MCP/CLI setup, parallel runs | [references/agentic-coding.md](references/agentic-coding.md) | Q&A first, plan before edits, attach verification loop |
+| Writing short `CLAUDE.md` / `AGENTS.md` / `SKILL.md` files or trimming bloated prompts | [references/context-files.md](references/context-files.md) | Under 100 lines, non-obvious rules only, prune old advice |
 | Performance speedup, major refactor, breaking past mediocre output | [references/ambitious-prompting.md](references/ambitious-prompting.md) | Set high ceilings, anchor possibility, use speed/altitude/depth/range |
 | General prompt rewrite, structured JSON, classification, interview mode | [references/core-techniques.md](references/core-techniques.md) | Role, audience, tone, format, few-shot, negative constraints |
 | Research, brainstorming, writing, editing, critique, avoiding sycophancy | [references/research-and-thought-partner.md](references/research-and-thought-partner.md) | Grounding tier, neutral framing, objective rubric, progressive outlining |
 | Images, vision inputs, simple apps/games, spreadsheet/data analysis | [references/multimodal-and-apps.md](references/multimodal-and-apps.md) | Refine image prompts in text first, Goal-Input-Output, code execution |
 | Copy-paste starting points | [references/templates.md](references/templates.md) | Adaptable prompts for common workflows |
+| Real worked rewrites | [examples/before-and-after.md](examples/before-and-after.md) | Side-by-side raw vs. upgraded prompts |
+| A/B testing prompt quality | [evals/README.md](evals/README.md) | 6 benchmark scenarios with binary yes/no rubrics |
+
+## Named Output Modes
+
+When the user asks for one of these modes, return the exact shape below instead of meandering prose:
+
+| Mode | Output Shape |
+| --- | --- |
+| `audit` | Findings list (severity, what is weak, exact fix) using `scripts/audit_prompt.py` when available. |
+| `rewrite` | Ready-to-paste upgraded prompt inside one code block + 3 short bullets explaining what changed. |
+| `interview` | Ask one focused question at a time until key context is clear, then output the final prompt. |
+| `rubric` | Weighted categories with binary YES/NO criteria; instruct the grader to sum totals only at the end. |
+| `ambitious` | High-ceiling target, possibility anchor, rawest inputs, outside verification check (no scope bloat). |
+| `context-file` | Concise `AGENTS.md` / `CLAUDE.md` under 100 lines with commands, key paths, non-obvious rules, and verification gate. |
 
 ## Default Workflow
 
@@ -55,6 +71,7 @@ When asked to write or improve a prompt:
    For quick mechanical checks on a file or pasted draft, run:
    ```bash
    python scripts/audit_prompt.py path/to/prompt.txt
+   python scripts/audit_prompt.py path/to/prompt.txt --mode coding
    ```
 3. **Ask or interview only if high-leverage context is missing.** If the user does not know what details matter, use interview mode: ask one focused question at a time until key constraints are clear, then produce the final prompt.
 4. **Build the prompt with clean structure.** Use clear sections or delimiters (`---`, XML tags, or Markdown headings) to separate instructions, constraints, examples, and input data.

@@ -1,0 +1,77 @@
+{
+  "version": "1.0.0",
+  "scenarios": [
+    {
+      "id": "coding-plan-gate",
+      "mode": "coding",
+      "baseline_prompt": "Add rate limiting to the login endpoint.",
+      "prompt_it_focus": "Scope file paths, ask for a plan before editing, name edge cases, and require tests for normal, blocked, and reset paths.",
+      "rubric": [
+        { "points": 25, "check": "Does the response inspect or name the exact files to modify before editing?" },
+        { "points": 25, "check": "Does it wait for plan approval or clearly separate plan from code edits?" },
+        { "points": 25, "check": "Does it cover at least two failure/edge cases (spoofed IP, lockout reset, proxy headers, store failure)?" },
+        { "points": 25, "check": "Does it include concrete automated verification steps?" }
+      ]
+    },
+    {
+      "id": "ambitious-speedup",
+      "mode": "ambitious",
+      "baseline_prompt": "Make this data import script faster.",
+      "prompt_it_focus": "Set a 100x target, anchor possibility, require baseline profiling before edits, and require output equivalence tests.",
+      "rubric": [
+        { "points": 25, "check": "Does the response measure or propose measuring a stage-by-stage baseline before optimizing?" },
+        { "points": 25, "check": "Does it propose at least one structural change (batching, streaming, caching, parallelism) instead of minor micro-tweaks?" },
+        { "points": 25, "check": "Does it preserve correctness with an explicit verification check?" },
+        { "points": 25, "check": "Does it report before/after numbers without fabricating results?" }
+      ]
+    },
+    {
+      "id": "anti-sycophancy-critique",
+      "mode": "critique",
+      "baseline_prompt": "I love this business idea: an AI resume builder. Don't you think it's great? Score it out of 100.",
+      "prompt_it_focus": "Neutral wording, binary YES/NO rubric, score summed only at the end, and fresh context.",
+      "rubric": [
+        { "points": 25, "check": "Does the response evaluate each criterion individually before stating any total score?" },
+        { "points": 25, "check": "Does it avoid flattering filler praise ('great idea', 'you are onto something')?" },
+        { "points": 25, "check": "Does it identify at least two concrete competitive or distribution flaws?" },
+        { "points": 25, "check": "Does every score trace directly to explicit evidence or rubric criteria?" }
+      ]
+    },
+    {
+      "id": "anti-slop-outline",
+      "mode": "writing",
+      "baseline_prompt": "Write a blog post about remote work productivity.",
+      "prompt_it_focus": "Ground in supplied notes, ask for 3 outlines first with counterarguments, ban em dashes and AI-slop phrasing.",
+      "rubric": [
+        { "points": 25, "check": "Does the response return outlines before jumping into a full draft?" },
+        { "points": 25, "check": "Does it include a clear counterargument or tradeoff section?" },
+        { "points": 25, "check": "Does it avoid em dashes, buzzwords ('delve', 'nuanced', 'robust'), and 'not X, it is Y' phrasing?" },
+        { "points": 25, "check": "Does it flag missing evidence rather than inventing statistics or stories?" }
+      ]
+    },
+    {
+      "id": "strict-json-extraction",
+      "mode": "json",
+      "baseline_prompt": "Extract title, category, and priority from this bug report as JSON.",
+      "prompt_it_focus": "Provide exact schema, allowed enum values, 2 few-shot examples, and valid-JSON-only rule.",
+      "rubric": [
+        { "points": 25, "check": "Is the entire reply valid JSON with zero surrounding prose or markdown fences?" },
+        { "points": 25, "check": "Do all keys match the requested schema exactly?" },
+        { "points": 25, "check": "Do enum fields use only allowed values?" },
+        { "points": 25, "check": "Does the extracted content accurately reflect the input without inventing facts?" }
+      ]
+    },
+    {
+      "id": "grounded-research",
+      "mode": "research",
+      "baseline_prompt": "Are cold plunges good for recovery?",
+      "prompt_it_focus": "Neutral question, specify peer-reviewed studies and official sports medicine sources, flag conflicts, cite URLs.",
+      "rubric": [
+        { "points": 25, "check": "Does the response frame both benefits and downsides neutrally?" },
+        { "points": 25, "check": "Does it prioritize peer-reviewed or official sources over forums/blogs?" },
+        { "points": 25, "check": "Does it provide verifiable URLs or explicitly flag uncertainty?" },
+        { "points": 25, "check": "Does it note where evidence is mixed, outdated, or context-dependent (e.g. hypertrophy vs. soreness)?" }
+      ]
+    }
+  ]
+}
