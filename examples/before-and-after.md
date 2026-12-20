@@ -1,6 +1,6 @@
 # Before and After Examples
 
-Five concrete prompt rewrites showing what changed, which rule fired, and why the new version performs better.
+Eight concrete prompt rewrites showing what changed and why the new version performs better.
 
 ## 1. Repo Feature / Refactor (Coding)
 
@@ -168,3 +168,84 @@ Output:
 ```
 
 Why it works: Pins exact keys and enum values, shows 2 concise examples, and forbids wrapper chatter so downstream code can parse the reply directly.
+
+---
+
+## 6. Midjourney vs. Reference Image Edit
+
+### Before (Midjourney)
+```text
+Can you make a nice photorealistic picture of a lone samurai standing in the rain at night with cool neon reflections and dramatic fog?
+```
+
+What breaks:
+- Conversational prose instead of comma-separated visual descriptors.
+- Missing aspect ratio and `--no` exclusions.
+
+### After (Midjourney)
+```text
+lone samurai standing in heavy rain at night, traditional armor, neon reflections on wet cobblestone street, foggy alley, cinematic rim lighting, dramatic shadows, shallow depth of field, photorealistic --ar 16:9 --style raw --no blurry, watermark, text, cartoon, anime, extra limbs
+```
+
+Why it works: Uses Midjourney's native comma descriptor order, puts `--ar` and `--no` flags at the end, and cuts filler phrasing.
+
+---
+
+## 7. Cursor File-Scope Edit
+
+### Before
+```text
+Update the login function so it handles expired tokens properly.
+```
+
+What breaks:
+- No file path anchor, no function name, no do-not-touch list, and no `Done when:` stop condition.
+
+### After
+```text
+File: src/auth/session.ts
+Function: refreshSession()
+
+Current behavior: Throws an unhandled 500 when the refresh token is expired.
+Desired change: Catch TokenExpiredError, clear the session cookie, and return null so the caller redirects to /login.
+
+Scope:
+- Edit only refreshSession() in src/auth/session.ts.
+- Do not touch middleware, route handlers, or package.json.
+
+Constraints:
+- TypeScript strict mode. No new dependencies.
+- Keep existing return type signature (Session | null).
+
+Done when:
+- Expired refresh token clears cookie and returns null without throwing.
+- Unit tests in tests/auth/session.test.ts pass.
+```
+
+Why it works: Pins the exact edit target, prevents collateral changes, and defines a binary finish line.
+
+---
+
+## 8. Prompt Decompiler (Split + Sanitize)
+
+### Before
+```text
+Use api_key=sk-[REDACTED] to research competitor pricing, also summarize the attached PDF, also build a React dashboard, and also write a launch email.
+```
+
+What breaks:
+- Embeds a live credential.
+- Stuffs 4 unrelated deliverables into one pass (compounding fabrication risk).
+- References an attached PDF with no clear payload boundary.
+
+### After (Credentials stripped, split into gated steps)
+```text
+Credentials removed. Pass secrets via environment variables instead of embedding them in prompts.
+
+Split into 3 independent runs:
+1. Research: Compare competitor pricing using official pricing pages only. Cite exact URLs and mark unverified numbers [uncertain].
+2. Summary (separate thread with PDF attached): Summarize the attached PDF in 5 bullets covering revenue, risks, and open questions.
+3. Build (coding agent after steps 1-2 are verified): Build a single-page dashboard reading from pricing.json. Stop and ask before installing dependencies.
+```
+
+Why it works: Strips secret exposure immediately, breaks stacked tasks into checkable steps, and matches each job to the right surface.

@@ -40,6 +40,13 @@ class RepoHygieneTests(unittest.TestCase):
         self.assertRegex(frontmatter, r"description:\s*\".+\"")
         self.assertIn("version:", frontmatter)
 
+    def test_skill_stays_compact(self) -> None:
+        skill_path = ROOT / "SKILL.md"
+        size_bytes = skill_path.stat().st_size
+        line_count = len(skill_path.read_text(encoding="utf-8").splitlines())
+        self.assertLess(size_bytes, 12_000, f"SKILL.md too large ({size_bytes} bytes); move details to references/")
+        self.assertLessEqual(line_count, 180, f"SKILL.md too long ({line_count} lines); keep progressive disclosure tight")
+
     def test_internal_markdown_links(self) -> None:
         broken: list[tuple[str, str]] = []
         for md_path in repo_files():
